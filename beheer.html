@@ -100,7 +100,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
       <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>github.com/settings/personal-access-tokens/new</b></a> (of: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token).</li>
       <li>Naam: <code>Vacaturebeheer</code>. Vervaldatum: bijvoorbeeld 1 jaar.</li>
       <li>Resource owner: <b>ThunderSalesNL</b>. Repository access: <b>Only select repositories</b> → <code>thunder-sales</code>.</li>
-      <li>Bij <b>Repository permissions</b>: zet <b>Contents</b> op <b>Read and write</b>. De rest blijft uit.</li>
+      <li>Bij <b>Repository permissions</b>: zet <b>Contents</b> op <b>Read and write</b> (let op: standaard staat hij op Read-only). De rest blijft uit.</li>
       <li>Klik <b>Generate token</b>, kopieer de sleutel (begint met <code>github_pat_</code>) en plak hem hiernaast. Deel hem met niemand, ook niet per e-mail of chat.</li>
       <li>Klik na het inloggen op <b>Inlog instellen</b> en kies een gebruikersnaam en wachtwoord.</li>
     </ol>
@@ -293,7 +293,8 @@ async function save(message) {
     render(); return true;
   } catch (e) {
     if (e.status === 409 || e.status === 422) { toast('Iemand anders heeft net iets gewijzigd. De lijst is ververst; probeer het opnieuw.', true); await load(); render(); return 'conflict'; }
-    else if (e.status === 401 || e.status === 403) toast('Geen toegang meer: log opnieuw in met een geldige sleutel.', true);
+    else if (e.status === 403 || e.status === 404) toast('Deze sleutel mag niet schrijven. Zet in GitHub bij de sleutel Contents op "Read and write" en kies de repository thunder-sales.', true);
+    else if (e.status === 401) toast('De sleutel is verlopen of ingetrokken. Log opnieuw in met een geldige sleutel.', true);
     else toast('Opslaan mislukt (' + e.message + '). Controleer je internet en probeer opnieuw.', true);
     return false;
   }
@@ -371,7 +372,7 @@ $('setupForm').addEventListener('submit', async e => {
     toast('Inlog opgeslagen. Voortaan log je in met "' + u + '" en je wachtwoord.');
     show('v-list');
   } catch (err) {
-    $('suErr').textContent = err.status === 401 || err.status === 403 ? 'Geen toegang: log opnieuw in met een geldige sleutel.' : 'Opslaan lukt niet. Controleer je internet en probeer opnieuw.';
+    $('suErr').textContent = err.status === 403 || err.status === 404 ? 'Deze sleutel mag niet schrijven. Zet in GitHub bij de sleutel Contents op "Read and write" en kies de repository thunder-sales. Log daarna opnieuw in.' : err.status === 401 ? 'De sleutel is verlopen of ingetrokken. Log opnieuw in met een geldige sleutel.' : 'Opslaan lukt niet. Controleer je internet en probeer opnieuw.';
   } finally { $('suBtn').disabled = false; }
 });
 
