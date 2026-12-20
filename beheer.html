@@ -57,6 +57,7 @@ input[type=text],input[type=password],input[type=date],select,textarea{width:100
 textarea{min-height:90px;resize:vertical;line-height:1.5}
 .check{display:flex;align-items:center;gap:10px;font-weight:500;margin:14px 0 20px}
 .check input{width:20px;height:20px;accent-color:#111}
+.linkbtn{background:none;border:0;padding:0;color:#111;text-decoration:underline;cursor:pointer;font-size:13.5px}
 .err{color:var(--red);font-weight:600;margin:12px 0 0;min-height:1em}
 .howto ol{margin:0;padding-left:20px}
 .howto li{margin:0 0 10px}
@@ -68,26 +69,40 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
 <section id="v-login" class="login">
   <div class="panel">
     <h1>Inloggen voor <span>vacatures.</span></h1>
-    <p>Log in met de GitHub-sleutel van Thunder Sales. Wijzigingen staan binnen 1 à 2 minuten op de website.</p>
+    <p>Wijzigingen staan binnen 1 à 2 minuten op de website.</p>
+    <form id="pwForm" class="hidden">
+      <label for="pw-user">Gebruikersnaam</label>
+      <input id="pw-user" type="text" autocomplete="username" spellcheck="false">
+      <label for="pw-pass" style="margin-top:14px">Wachtwoord</label>
+      <input id="pw-pass" type="password" autocomplete="current-password">
+      <label class="check"><input type="checkbox" id="pw-remember"> Onthoud mij op dit apparaat</label>
+      <button class="btn dark" type="submit" id="pwBtn">Inloggen →</button>
+      <p class="err" id="pwErr" role="alert"></p>
+      <p class="note" style="margin-top:6px"><button type="button" class="linkbtn" id="toKey">Inloggen met een GitHub-sleutel</button></p>
+    </form>
     <form id="loginForm" autocomplete="off">
+      <p id="keyIntro" style="margin-bottom:16px">Nog geen inlog ingesteld? Log één keer in met de GitHub-sleutel. Daarna kies je een gebruikersnaam en wachtwoord.</p>
       <label for="token">GitHub-sleutel</label>
       <input id="token" type="password" placeholder="github_pat_…" spellcheck="false" autocomplete="off">
       <label class="check"><input type="checkbox" id="remember"> Onthoud mij op dit apparaat</label>
       <button class="btn dark" type="submit" id="loginBtn">Inloggen →</button>
       <button class="btn ghost hidden" type="button" id="demoBtn">Bekijk voorbeeldmodus</button>
       <p class="err" id="loginErr" role="alert"></p>
+      <p class="note hidden" id="toPwWrap" style="margin-top:6px"><button type="button" class="linkbtn" id="toPw">Inloggen met gebruikersnaam en wachtwoord</button></p>
     </form>
     <p class="note">Gebruik dit alleen op je eigen computer. Vink "Onthoud mij" niet aan op een gedeelde computer.</p>
   </div>
-  <div class="panel howto">
+  <div class="panel howto" id="howto">
     <h2>Eerste keer? Maak een sleutel</h2>
+    <p style="color:var(--muted);margin:0 0 14px">Dit doe je maar één keer. Daarna stel je een gebruikersnaam en wachtwoord in.</p>
     <ol>
       <li>Log in op <b>github.com</b> met het account dat toegang heeft tot <code>ThunderSalesNL/thunder-sales</code>.</li>
-      <li>Ga naar <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> en klik <b>Generate new token</b>.</li>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>github.com/settings/personal-access-tokens/new</b></a> (of: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token).</li>
       <li>Naam: <code>Vacaturebeheer</code>. Vervaldatum: bijvoorbeeld 1 jaar.</li>
       <li>Resource owner: <b>ThunderSalesNL</b>. Repository access: <b>Only select repositories</b> → <code>thunder-sales</code>.</li>
       <li>Bij <b>Repository permissions</b>: zet <b>Contents</b> op <b>Read and write</b>. De rest blijft uit.</li>
-      <li>Klik <b>Generate token</b>, kopieer de sleutel (begint met <code>github_pat_</code>) en plak hem hiernaast.</li>
+      <li>Klik <b>Generate token</b>, kopieer de sleutel (begint met <code>github_pat_</code>) en plak hem hiernaast. Deel hem met niemand, ook niet per e-mail of chat.</li>
+      <li>Klik na het inloggen op <b>Inlog instellen</b> en kies een gebruikersnaam en wachtwoord.</li>
     </ol>
     <p class="note">Ziet u ThunderSalesNL niet als resource owner? Dan moet een beheerder van de organisatie eerst fine-grained tokens toestaan: <b>Organization settings → Personal access tokens</b>.</p>
   </div>
@@ -111,6 +126,8 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
 .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .confirm{grid-column:1/-1;background:#fff4f3;border:1px solid #f3c7c2;border-radius:8px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .confirm span{flex:1;min-width:200px;font-weight:600;color:var(--red)}
+.setupnote{background:#111;color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:14px}
+.setupnote b{color:var(--yel)}
 .empty{background:#fff;border:1px dashed #ccc;border-radius:12px;padding:30px;text-align:center;color:var(--muted)}
 @media(max-width:700px){.item{grid-template-columns:1fr}.acts{justify-content:flex-start}}
 </style>
@@ -118,9 +135,33 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
   <div class="demo hidden" id="demoNote"><b>Voorbeeldmodus.</b> Je ziet de vacatures, maar wijzigingen worden niet opgeslagen. Op thundersales.nl/beheer.html log je echt in.</div>
   <div class="bar">
     <div><h1>Vacatures <span>beheren.</span></h1><p id="listInfo"></p></div>
-    <button class="btn" type="button" id="newBtn">+ Nieuwe vacature</button>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button class="btn ghost" type="button" id="setupBtn">Inlog instellen</button>
+      <button class="btn" type="button" id="newBtn">+ Nieuwe vacature</button>
+    </div>
   </div>
+  <div class="setupnote hidden" id="setupNote"><b>Tip:</b> stel een gebruikersnaam en wachtwoord in, dan hoef je de GitHub-sleutel niet meer te plakken. <button type="button" class="linkbtn" id="setupNoteBtn" style="color:#fff">Nu instellen →</button></div>
   <div class="list" id="list"></div>
+</section>
+
+<!-- ============ INLOG INSTELLEN ============ -->
+<section id="v-setup" class="hidden">
+  <form class="panel" id="setupForm" style="max-width:560px">
+    <h1 style="font-size:34px;margin-bottom:10px">Inlog <span style="color:#d8ca00">instellen.</span></h1>
+    <p style="color:var(--muted);margin:0 0 20px">Kies een gebruikersnaam en wachtwoord. De GitHub-sleutel wordt daarmee versleuteld opgeslagen, zodat je hem niet meer hoeft te plakken. Bestaat de gebruikersnaam al, dan wordt het wachtwoord vervangen.</p>
+    <label for="su-user">Gebruikersnaam</label>
+    <input id="su-user" type="text" autocomplete="username" spellcheck="false" placeholder="bijv. thundersales">
+    <label for="su-pass" style="margin-top:14px">Wachtwoord <span class="hint">(minimaal 12 tekens)</span></label>
+    <input id="su-pass" type="password" autocomplete="new-password">
+    <label for="su-pass2" style="margin-top:14px">Herhaal wachtwoord</label>
+    <input id="su-pass2" type="password" autocomplete="new-password">
+    <p class="err" id="suErr" role="alert"></p>
+    <div class="foot" style="margin-top:14px">
+      <button class="btn dark" type="submit" id="suBtn">Inlog opslaan →</button>
+      <button class="btn ghost" type="button" id="suCancel">Annuleren</button>
+    </div>
+    <p class="note">Bewaar het wachtwoord goed, bijvoorbeeld in een wachtwoordmanager. Kwijt? Log dan in met een (nieuwe) GitHub-sleutel en stel opnieuw een wachtwoord in.</p>
+  </form>
 </section>
 
 <!-- ============ FORMULIER ============ -->
@@ -195,14 +236,17 @@ function toast(msg, bad) {
   const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : '');
   clearTimeout(toast.h); toast.h = setTimeout(() => t.className = 'toast', 4200);
 }
-function show(view) { ['v-login', 'v-list', 'v-form'].forEach(v => $(v).classList.toggle('hidden', v !== view)); $('logout').classList.toggle('hidden', view === 'v-login'); scrollTo(0, 0); }
+function show(view) { ['v-login', 'v-list', 'v-form', 'v-setup'].forEach(v => $(v).classList.toggle('hidden', v !== view)); $('logout').classList.toggle('hidden', view === 'v-login'); scrollTo(0, 0); }
 
 // UTF-8 veilig base64
 const b64enc = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(r); };
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
 
-async function gh(method, body) {
-  const r = await fetch(API + (method === 'GET' ? `?ref=${BRANCH}&t=${Date.now()}` : ''), {
+const API_LOGIN = `https://api.github.com/repos/${REPO}/contents/beheer-login.json`;
+let loginCfg = null;   // {v:1, users:[...]} uit beheer-login.json
+
+async function gh(method, body, url) {
+  const r = await fetch((url || API) + (method === 'GET' ? `?ref=${BRANCH}&t=${Date.now()}` : ''), {
     method, cache: 'no-store',
     headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
     body: body ? JSON.stringify(body) : undefined
@@ -210,6 +254,28 @@ async function gh(method, body) {
   if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
   return r.json();
 }
+
+
+// ---------- versleuteling (PBKDF2 + AES-GCM, in de browser) ----------
+const ITER = 600000;
+const bytes2b64 = b => { let r = ''; for (const x of b) r += String.fromCharCode(x); return btoa(r); };
+const b642bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(pass, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+async function encryptToken(user, pass, tok) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(pass, salt, ITER);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(user)}, key, new TextEncoder().encode(tok)));
+  return {u: user, iter: ITER, salt: bytes2b64(salt), iv: bytes2b64(iv), ct: bytes2b64(ct)};
+}
+async function decryptToken(entry, pass) {
+  const key = await deriveKey(pass, b642bytes(entry.salt), entry.iter);
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b642bytes(entry.iv), additionalData: new TextEncoder().encode(entry.u)}, key, b642bytes(entry.ct));
+  return new TextDecoder().decode(pt);
+}
+const norm = u => u.trim().toLowerCase();
 
 async function load() {
   if (demo) { list = await (await fetch('vacatures.json', {cache: 'no-cache'})).json(); return; }
@@ -234,14 +300,16 @@ async function save(message) {
 }
 
 // ---------- inloggen ----------
-async function login(t, remember) {
+async function login(t, remember, viaPw) {
   token = t.trim(); $('loginErr').textContent = ''; $('loginBtn').disabled = true;
   try {
     await load();
     try { (remember ? localStorage : sessionStorage).setItem('ts_token', token); } catch (e) {}
     render(); show('v-list');
+    $('setupNote').classList.toggle('hidden', !!(loginCfg && (loginCfg.users || []).length) || demo);
   } catch (e) {
     token = '';
+    if (viaPw) { $('pwErr').textContent = e.status === 401 ? 'De opgeslagen sleutel is verlopen of ingetrokken. Log in met een nieuwe GitHub-sleutel en stel daarna opnieuw een wachtwoord in.' : 'Inloggen lukt niet. Controleer je internetverbinding.'; return; }
     $('loginErr').textContent = e.status === 401 ? 'Deze sleutel klopt niet of is verlopen.'
       : e.status === 403 || e.status === 404 ? 'Deze sleutel heeft geen toegang tot de vacatures. Controleer stap 4 en 5.'
       : 'Inloggen lukt niet. Controleer je internetverbinding.';
@@ -251,6 +319,61 @@ $('loginForm').addEventListener('submit', e => { e.preventDefault(); const t = $
 $('logout').addEventListener('click', () => { token = ''; demo = false; try { localStorage.removeItem('ts_token'); sessionStorage.removeItem('ts_token'); } catch (e) {} $('token').value = ''; $('demoNote').classList.add('hidden'); show('v-login'); });
 if (!real) { $('demoBtn').classList.remove('hidden'); $('demoBtn').style.marginLeft = '8px'; }
 $('demoBtn').addEventListener('click', async () => { demo = true; $('demoNote').classList.remove('hidden'); try { await load(); } catch (e) { list = []; } render(); show('v-list'); });
+
+
+// ---------- inloggen met gebruikersnaam en wachtwoord ----------
+function pwMode(on) {
+  $('pwForm').classList.toggle('hidden', !on); $('loginForm').classList.toggle('hidden', on);
+  $('toPwWrap').classList.toggle('hidden', !loginCfg); $('keyIntro').classList.toggle('hidden', !!loginCfg);
+  $('howto').classList.toggle('hidden', on);
+  (on ? $('pw-user') : $('token')).focus();
+}
+$('toKey').addEventListener('click', () => pwMode(false));
+$('toPw').addEventListener('click', () => pwMode(true));
+$('pwForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('pwErr').textContent = '';
+  const u = norm($('pw-user').value), p = $('pw-pass').value;
+  if (!u || !p) { $('pwErr').textContent = 'Vul je gebruikersnaam en wachtwoord in.'; return; }
+  const entry = (loginCfg && loginCfg.users || []).find(x => x.u === u);
+  $('pwBtn').disabled = true;
+  try {
+    if (!entry) throw new Error('nouser');
+    const t = await decryptToken(entry, p);
+    $('pw-pass').value = '';
+    await login(t, $('pw-remember').checked, true);
+  } catch (err) {
+    $('pwErr').textContent = 'Gebruikersnaam of wachtwoord klopt niet.';
+  } finally { $('pwBtn').disabled = false; }
+});
+
+// ---------- inlog instellen (na inloggen) ----------
+function openSetup() { ['su-user', 'su-pass', 'su-pass2'].forEach(i => $(i).value = ''); $('suErr').textContent = ''; show('v-setup'); $('su-user').focus(); }
+$('setupBtn').addEventListener('click', openSetup);
+$('setupNoteBtn').addEventListener('click', openSetup);
+$('suCancel').addEventListener('click', () => show('v-list'));
+$('setupForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('suErr').textContent = '';
+  const u = norm($('su-user').value), p = $('su-pass').value;
+  if (!/^[a-z0-9._@-]{3,40}$/.test(u)) { $('suErr').textContent = 'Gebruikersnaam: 3 tot 40 tekens, letters, cijfers, punt, streepje of @.'; return; }
+  if (p.length < 12) { $('suErr').textContent = 'Kies een wachtwoord van minimaal 12 tekens.'; return; }
+  if (p !== $('su-pass2').value) { $('suErr').textContent = 'De wachtwoorden zijn niet gelijk.'; return; }
+  if (demo) { toast('Voorbeeldmodus: inlog niet opgeslagen.'); show('v-list'); return; }
+  $('suBtn').disabled = true;
+  try {
+    let cur = {v: 1, users: []}, csha;
+    try { const d = await gh('GET', null, API_LOGIN); csha = d.sha; cur = JSON.parse(b64dec(d.content)); } catch (err) { if (err.status !== 404) throw err; }
+    const entry = await encryptToken(u, p, token);
+    cur.users = (cur.users || []).filter(x => x.u !== u).concat(entry);
+    const body = {message: 'Inlog vacaturebeheer bijgewerkt: ' + u, content: b64enc(JSON.stringify(cur, null, 2) + '\n'), branch: BRANCH};
+    if (csha) body.sha = csha;
+    await gh('PUT', body, API_LOGIN);
+    loginCfg = cur; $('setupNote').classList.add('hidden');
+    toast('Inlog opgeslagen. Voortaan log je in met "' + u + '" en je wachtwoord.');
+    show('v-list');
+  } catch (err) {
+    $('suErr').textContent = err.status === 401 || err.status === 403 ? 'Geen toegang: log opnieuw in met een geldige sleutel.' : 'Opslaan lukt niet. Controleer je internet en probeer opnieuw.';
+  } finally { $('suBtn').disabled = false; }
+});
 
 // ---------- overzicht ----------
 const nlDate = s => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('nl-NL', {day: 'numeric', month: 'long', year: 'numeric'}); };
@@ -354,6 +477,12 @@ $('vform').addEventListener('submit', async e => {
   if (ok === true) show('v-list');
   else if (ok === 'conflict') show('v-list');
   else { if (before) list[editing] = before; else list.shift(); }
+});
+
+// ---------- opstarten: is er al een inlog ingesteld? ----------
+fetch('beheer-login.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null).then(cfg => {
+  loginCfg = cfg && Array.isArray(cfg.users) && cfg.users.length ? cfg : null;
+  if (!token) pwMode(!!loginCfg);
 });
 
 // ---------- automatisch inloggen als de sleutel is onthouden ----------
