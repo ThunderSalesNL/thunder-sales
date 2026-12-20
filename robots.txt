@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /beheer.html
+
+Sitemap: https://thundersales.nl/sitemap.xml
