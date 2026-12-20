@@ -509,13 +509,16 @@ button.flowbox:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .tc-site li b{color:#fff000;display:block;margin-bottom:2px}
 .tc-site .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .tc-site .kicker{color:#bbb}
+.tc-link{color:#111;font-weight:650;text-decoration:underline;text-decoration-color:#fff000;text-decoration-thickness:3px;text-underline-offset:3px;transition:text-decoration-color .15s,background .15s}
+.tc-link:hover{background:#fff000;text-decoration-color:#111}
+.tc-link:focus-visible{outline:3px solid #fff000;outline-offset:2px}
 @media(max-width:900px){.tc-hero{padding:120px 0 40px}.tc-site{padding:72px 0}.tc-site .wrap{grid-template-columns:1fr;gap:32px}}
 </style>
 <section class="tc-hero">
   <div class="container">
     <div class="kicker">Technologie</div>
     <h1>Eigen technologie, <span class="yellow">eigen website.</span></h1>
-    <p>Wij werken met ons eigen belsysteem en CRM, CallBoost. Heeft u een website nodig? Daar kunnen wij ook voor zorgen.</p>
+    <p>Wij werken met ons eigen belsysteem en <a class="tc-link" href="https://callboost.nl/callcenter-software" target="_blank" rel="noopener">CRM</a>, <a class="tc-link" href="https://callboost.nl/" target="_blank" rel="noopener">CallBoost</a>. Heeft u een website nodig? Daar kunnen wij ook voor zorgen.</p>
     <div class="actions">
       <a class="btn" href="#callboost">Bekijk CallBoost CRM <span class="arrow">→</span></a>
       <a class="btn dark" href="#website">Website laten maken <span class="arrow">→</span></a>
