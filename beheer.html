@@ -57,6 +57,7 @@ input[type=text],input[type=password],input[type=date],select,textarea{width:100
 textarea{min-height:90px;resize:vertical;line-height:1.5}
 .check{display:flex;align-items:center;gap:10px;font-weight:500;margin:14px 0 20px}
 .check input{width:20px;height:20px;accent-color:#111}
+.masked{-webkit-text-security:disc;text-security:disc}
 .linkbtn{background:none;border:0;padding:0;color:#111;text-decoration:underline;cursor:pointer;font-size:13.5px}
 .err{color:var(--red);font-weight:600;margin:12px 0 0;min-height:1em}
 .howto ol{margin:0;padding-left:20px}
@@ -83,7 +84,10 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
     <form id="loginForm" autocomplete="off">
       <p id="keyIntro" style="margin-bottom:16px">Nog geen inlog ingesteld? Log één keer in met de GitHub-sleutel. Daarna kies je een gebruikersnaam en wachtwoord.</p>
       <label for="token">GitHub-sleutel</label>
-      <input id="token" type="password" placeholder="github_pat_…" spellcheck="false" autocomplete="off">
+      <div style="display:flex;gap:8px">
+        <input id="token" type="text" class="masked" placeholder="github_pat_…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-lpignore="true" data-1p-ignore>
+        <button type="button" class="btn ghost sm" id="showKey" style="min-height:46px;flex:none">Toon</button>
+      </div>
       <label class="check"><input type="checkbox" id="remember"> Onthoud mij op dit apparaat</label>
       <button class="btn dark" type="submit" id="loginBtn">Inloggen →</button>
       <button class="btn ghost hidden" type="button" id="demoBtn">Bekijk voorbeeldmodus</button>
@@ -312,12 +316,13 @@ async function login(t, remember, viaPw) {
     token = '';
     if (e.status === 401 || e.status === 403 || e.status === 404) { try { localStorage.removeItem('ts_token'); sessionStorage.removeItem('ts_token'); } catch (x) {} }
     if (viaPw) { $('pwErr').textContent = e.status === 401 ? 'De opgeslagen sleutel is verlopen of ingetrokken. Log in met een nieuwe GitHub-sleutel en stel daarna opnieuw een wachtwoord in.' : 'Inloggen lukt niet. Controleer je internetverbinding.'; return; }
-    $('loginErr').textContent = e.status === 401 ? 'Deze sleutel klopt niet of is verlopen.'
+    $('loginErr').textContent = e.status === 401 ? 'GitHub herkent deze sleutel niet. Controleer met "Toon" dat je de nieuwe, volledige sleutel hebt geplakt (begint met github_pat_).'
       : e.status === 403 || e.status === 404 ? 'Deze sleutel heeft geen toegang tot de vacatures. Controleer stap 4 en 5.'
       : 'Inloggen lukt niet. Controleer je internetverbinding.';
   } finally { $('loginBtn').disabled = false; }
 }
-$('loginForm').addEventListener('submit', e => { e.preventDefault(); const t = $('token').value; if (!t.trim()) { $('loginErr').textContent = 'Plak eerst je GitHub-sleutel.'; return; } login(t, $('remember').checked); });
+$('showKey').addEventListener('click', () => { const m = $('token').classList.toggle('masked'); $('showKey').textContent = m ? 'Toon' : 'Verberg'; });
+$('loginForm').addEventListener('submit', e => { e.preventDefault(); const t = $('token').value.replace(/\s+/g, ''); $('token').value = t; if (!t) { $('loginErr').textContent = 'Plak eerst je GitHub-sleutel.'; return; } if (!/^(github_pat_|ghp_)/.test(t)) { $('loginErr').textContent = 'Dit lijkt geen GitHub-sleutel. Maak het veld leeg en plak de code die begint met github_pat_.'; return; } login(t, $('remember').checked); });
 $('logout').addEventListener('click', () => { token = ''; demo = false; try { localStorage.removeItem('ts_token'); sessionStorage.removeItem('ts_token'); } catch (e) {} $('token').value = ''; $('demoNote').classList.add('hidden'); show('v-login'); });
 if (!real) { $('demoBtn').classList.remove('hidden'); $('demoBtn').style.marginLeft = '8px'; }
 $('demoBtn').addEventListener('click', async () => { demo = true; $('demoNote').classList.remove('hidden'); try { await load(); } catch (e) { list = []; } render(); show('v-list'); });
