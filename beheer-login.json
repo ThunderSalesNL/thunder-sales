@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "users": [
+    {
+      "u": "thundersales",
+      "iter": 600000,
+      "salt": "XGW9xK5L/97P+zjRSJSSBg==",
+      "iv": "auDNTDopPJKkyE68",
+      "ct": "vusRS7rPA9XeTFzR6F4hOyeJIbZVmVhOKbdCdCF9xaoGHAagk4X2DJxZBQOvW/LW3w5xF9MwksnG3UsqA+fPgbw0d8ndbHWfuDYxgo6VT8QIzK4qWmw3GoYCB0cVNa01x6iPnDUCDB+36AXIrg=="
+    }
+  ]
+}
