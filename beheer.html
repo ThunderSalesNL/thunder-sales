@@ -310,6 +310,7 @@ async function login(t, remember, viaPw) {
     $('setupNote').classList.toggle('hidden', !!(loginCfg && (loginCfg.users || []).length) || demo);
   } catch (e) {
     token = '';
+    if (e.status === 401 || e.status === 403 || e.status === 404) { try { localStorage.removeItem('ts_token'); sessionStorage.removeItem('ts_token'); } catch (x) {} }
     if (viaPw) { $('pwErr').textContent = e.status === 401 ? 'De opgeslagen sleutel is verlopen of ingetrokken. Log in met een nieuwe GitHub-sleutel en stel daarna opnieuw een wachtwoord in.' : 'Inloggen lukt niet. Controleer je internetverbinding.'; return; }
     $('loginErr').textContent = e.status === 401 ? 'Deze sleutel klopt niet of is verlopen.'
       : e.status === 403 || e.status === 404 ? 'Deze sleutel heeft geen toegang tot de vacatures. Controleer stap 4 en 5.'
@@ -488,7 +489,7 @@ fetch('beheer-login.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ?
 
 // ---------- automatisch inloggen als de sleutel is onthouden ----------
 let saved = ''; try { saved = sessionStorage.getItem('ts_token') || localStorage.getItem('ts_token') || ''; } catch (e) {}
-if (saved) login(saved, !!(store && localStorage.getItem('ts_token')));
+if (saved) login(saved, !!(store && localStorage.getItem('ts_token'))).then(() => { if (!token) { $('loginErr').textContent = ''; } });
 }
 </script>
 </body>
