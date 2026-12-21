@@ -895,22 +895,22 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);}
 (function(){
   var g=document.querySelector('.steps.stairs');if(!g)return;
   var svg=g.querySelector('.stairs-line'),pl=svg.querySelector('polyline');
+  // offsetLeft/Top negeren transforms, dus geen tijdelijke stijlwissel (en geen geforceerde herberekening) nodig
   function draw(){
-    var r=g.getBoundingClientRect(),pts=[];
-    g.querySelectorAll('.step .num').forEach(function(n){var b=n.getBoundingClientRect();
-      pts.push((b.left-r.left+b.width/2).toFixed(1)+','+(b.top-r.top+b.height/2).toFixed(1));});
-    svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);pl.setAttribute('points',pts.join(' '));
+    var pts=[];
+    g.querySelectorAll('.step').forEach(function(st){var n=st.querySelector('.num');if(!n)return;
+      pts.push((st.offsetLeft+n.offsetLeft+n.offsetWidth/2).toFixed(1)+','+(st.offsetTop+n.offsetTop+n.offsetHeight/2).toFixed(1));});
+    svg.setAttribute('viewBox','0 0 '+g.offsetWidth+' '+g.offsetHeight);pl.setAttribute('points',pts.join(' '));
     var len=0;try{len=pl.getTotalLength();}catch(e){}
     g.style.setProperty('--len',Math.ceil(len||2000));
   }
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){g.classList.add('in','done');draw();addEventListener('resize',draw);return;}
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){g.classList.add('in','done');requestAnimationFrame(draw);addEventListener('resize',draw);return;}
   g.classList.add('reveal-ok');
   var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();
-    g.classList.add('in');setTimeout(function(){g.classList.add('done');draw();},1400);},{threshold:.25});
+    draw();requestAnimationFrame(function(){g.classList.add('in');});
+    setTimeout(function(){g.classList.add('done');},1400);},{threshold:.25});
   io.observe(g);
-  // lijn tekenen op de eindposities (de blokken staan dan nog in hun beginstand)
-  requestAnimationFrame(function(){g.classList.add('measure');draw();g.classList.remove('measure');});
-  if('ResizeObserver' in window)new ResizeObserver(function(){if(g.classList.contains('done'))draw();}).observe(g);
+  var rt;if('ResizeObserver' in window)new ResizeObserver(function(){if(!g.classList.contains('in'))return;clearTimeout(rt);rt=setTimeout(draw,120);}).observe(g);
 })();
 /* Dienstenkaarten klappen in 3D open zodra ze in beeld komen */
 (function(){
