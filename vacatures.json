@@ -1,5 +1,54 @@
 [
   {
+    "id": "inhouse-sales-voor-energie-contracten",
+    "actief": true,
+    "geplaatst": "2026-12-21",
+    "titel": "Inhouse Sales voor energie contracten",
+    "samenvatting": "Warme leads en telefonische verkoop\n\nWerk vanuit ons moderne kantoor. Wij voorzien je van warme leads zodat jij je volledig kunt focussen op waar je goed in bent: het sluiten van deals.",
+    "werkplek": "Op locatie Arnhem",
+    "uren": "20 tot 40 uur per week",
+    "dienstverband": "zzp",
+    "reactie": "14 dagen",
+    "intro": "Energieverkopers gezocht voor ons callcenter in Arnhem\n\nGeen vage beloftes over \"hoge vergoedingen\". Bij ons weet je vooraf precies waar je aan toe bent:  In ons callcenter in Arnhem adviseer je klanten telefonisch over hun energiecontract en rond je het gesprek zelf af. Je werkt minimaal 20 uur per week, in een team met collega's en een werkplek die klaarstaat. Heb je ervaring in energieverkoop en wil je dat je resultaat direct terugziet op je rekening? Dan maken we graag kennis.",
+    "vergoeding": "Wordt naderoverlegd",
+    "beschikbaarheid": [
+      "Minimaal 20 effectieve beluren per week: de uren dat je echt belt, zonder pauzes en administratie",
+      "Op locatie in ons callcenter in Arnhem",
+      "Het callcenter is open op [dagen, bijvoorbeeld maandag t/m vrijdag], van [tijd] tot [tijd]",
+      "Binnen die openingstijden stem je je uren af met de planning",
+      "[Avonden of zaterdagen zijn mogelijk / gewenst]",
+      "Startdatum: [per direct / in overleg]"
+    ],
+    "taken": [
+      "Je belt met particulieren over hun energiecontract",
+      "Je brengt hun situatie in kaart: verbruik, huidig contract en wensen",
+      "Je adviseert helder en eerlijk over een passend energiecontract",
+      "Je beantwoordt vragen en bezwaren, en rondt het gesprek af met een getekend contract",
+      "Je legt gesprekken, afspraken en resultaten vast in ons CRM-systeem",
+      "Je volgt terugbelafspraken zelf op",
+      "Je werkt samen met je collega's in het callcenter en deelt wat werkt"
+    ],
+    "eisen": [
+      "Wat zoeken wij?",
+      "\"Wij beloven geen gouden bergen. Wij beloven duidelijke afspraken, uitstekende begeleiding en de tools om zelf je succes te creëren.\"",
+      "Ervaring niet vereist, wij leiden je op!",
+      "Gedrevenheid en een absolute winnaarsmentaliteit",
+      "Uitstekende beheersing van de Nederlandse taal",
+      "Verantwoordelijkheidsgevoel over eigen resultaten",
+      "Bereidheid om in jezelf te investeren",
+      "Representatieve, zakelijke uitstraling",
+      "Discipline om afspraken na te komen",
+      "Doelgericht kunnen werken met targets"
+    ],
+    "aanbod": [
+      {
+        "titel": "Training",
+        "tekst": "Begeleiding op locatie,voordat je begint krijg je een training"
+      }
+    ],
+    "vragen": []
+  },
+  {
     "id": "ervaren-energieverkoper",
     "actief": true,
     "geplaatst": "2026-12-21",
