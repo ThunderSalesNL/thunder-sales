@@ -483,6 +483,7 @@ button.flowbox:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .flow-hint{color:#8c8c8c}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
+<style>.cb-shot{margin:0;padding:0;overflow:hidden;border-radius:16px;background:#0d0d0d}.cb-shot img{display:block;width:100%;height:auto}.cb-f2{top:-16px}</style>
 </head>
 <body>
 <header>
@@ -557,30 +558,13 @@ button.flowbox:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
         <a class="btn dark" href="mailto:info@callboost.nl?subject=Demo%20CallBoost%20CRM%20(via%20Thunder%20Sales)">Demo aanvragen <span class="arrow">→</span></a>
       </div>
     </div>
-    <div class="cb-stage" aria-hidden="true">
-      <div class="cb-app">
-        <div class="cb-top"><span></span><span></span><span></span><b>CallBoost CRM · Agent Desk</b><em>● Live 02:14</em></div>
-        <div class="cb-body">
-          <div class="cb-card">
-            <small>Klantkaart</small>
-            <strong>Voorbeeld B.V.</strong>
-            <div class="cb-row"><span>Contact</span><span>J. de Vries</span></div>
-            <div class="cb-row"><span>Campagne</span><span>Afsprakenplanning</span></div>
-            <div class="cb-row"><span>Status</span><span class="cb-tag">Terugbellen</span></div>
-          </div>
-          <div class="cb-script">
-            <small>Belscript</small>
-            <p>"Goedemiddag, u spreekt met … Ik bel u naar aanleiding van uw aanvraag. Komt het nu gelegen?"</p>
-          </div>
-          <div class="cb-out">
-            <small>Uitkomst</small>
-            <div><i class="on">Afspraak</i><i>Terugbellen</i><i>Geen gehoor</i><i>Geen interesse</i></div>
-          </div>
-        </div>
-      </div>
-      <div class="cb-float cb-f1">✓ Afspraak ingepland</div>
-      <div class="cb-float cb-f2"><span style="color:#e0b800">●</span> Supervisor luistert mee</div>
-      <p class="cb-note">Illustratie</p>
+    <div class="cb-stage">
+      <figure class="cb-app cb-shot">
+        <img src="/assets/callboost-agent-desk.webp" width="780" height="563" loading="lazy" decoding="async"
+             alt="CallBoost CRM Agent Desk: klantkaart, belscript, ingebouwde softphone en uitkomstknoppen">
+      </figure>
+      <div class="cb-float cb-f1" aria-hidden="true">✓ Afspraak ingepland</div>
+      <div class="cb-float cb-f2" aria-hidden="true"><span style="color:#e0b800">●</span> Supervisor luistert mee</div>
     </div>
   </div>
 </section>
