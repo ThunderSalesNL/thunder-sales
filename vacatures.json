@@ -1,5 +1,46 @@
 [
   {
+    "id": "ervaren-energieverkoper",
+    "actief": true,
+    "geplaatst": "2026-12-21",
+    "titel": "Ervaren Energieverkoper",
+    "samenvatting": "Energieverkopers gezocht (commissiebasis)\nHeb je ervaring met verkopen in de energiemarkt en werk je graag zelfstandig? Je adviseert klanten en sluit trajecten zelf af. In ruil krijg je een hoge commissie, veel vrijheid en een professionele online werkomgeving. Interesse? Plan een kennismaking",
+    "werkplek": "Remote",
+    "uren": "20 tot 40 uur per week",
+    "dienstverband": "zzp",
+    "reactie": "7 dagen",
+    "intro": "Bent u een ervaren energieverkoper die liever ondernemer is dan werknemer? Bij ons werkt u zelfstandig, op hoge commissiebasis en vanuit een professionele virtuele omgeving. Uw resultaat bepaalt wat u verdient.",
+    "vergoeding": "€120 per gesloten contract, zonder plafond: hoe meer u sluit, hoe meer u verdient\nEen samenwerking op commissiebasis, waarbij uw verdiensten direct afhangen van uw resultaat",
+    "beschikbaarheid": [
+      "Beschikbaar voor minimaal 20 uur per week actief bellen (pauzes en administratie niet meegerekend)"
+    ],
+    "taken": [
+      "Telefonisch contact leggen met particulieren  over hun energiecontract",
+      "De huidige situatie van de klant in kaart brengen: verbruik, contract en wensen",
+      "Klanten helder en eerlijk adviseren over een passend energiecontract",
+      "Vragen en bezwaren beantwoorden en het gesprek afronden met een getekend contract",
+      "Gesprekken, afspraken en resultaten vastleggen in ons CRM-systeem",
+      "Afspraken en terugbelmomenten zelf opvolgen"
+    ],
+    "eisen": [
+      "Aantoonbare ervaring met verkoop in de energiemarkt",
+      "Sterke commerciële en communicatieve vaardigheden",
+      "Een zelfstandige, proactieve en resultaatgerichte werkwijze",
+      "Het vermogen om klanten te adviseren en trajecten zelf af te ronden",
+      "Beschikbaar voor minimaal 20 uur per week actief bellen",
+      "Uitstekende beheersing van de Nederlandse taal, in woord en geschrift",
+      "Een rustige werkplek met een goede computer, headset en stabiele internetverbinding",
+      "U werkt als zzp'er of freelancer, met een eigen KvK-inschrijving"
+    ],
+    "aanbod": [
+      {
+        "titel": "Training vooraf",
+        "tekst": "€120 per gesloten contract, zonder plafond: uw verdiensten groeien mee met uw resultaat\nEen samenwerking op hoge commissiebasis, met ruimte voor ondernemerschap en zelfstandigheid\nWerken vanuit huis, binnen een professionele virtuele omgeving\nU deelt uw beluren zelf in, met minimaal 20 uur per week\nEen organisatie die werkt met focus op kwaliteit, transparantie en resultaat"
+      }
+    ],
+    "vragen": []
+  },
+  {
     "id": "sales-agent-remote",
     "actief": true,
     "geplaatst": "2026-11-10",
