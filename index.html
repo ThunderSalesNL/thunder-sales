@@ -489,6 +489,49 @@ button.flowbox:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 <style>.cb-shot{margin:0;padding:0;overflow:hidden;border-radius:16px;background:#0d0d0d}.cb-shot img{display:block;width:100%;height:auto}.cb-f2{top:-16px}</style>
 </head>
 <body>
+<!-- Kerstbalk en kerstpopup: zichtbaar t/m 1 januari 2027, mag daarna weg -->
+<style>
+.kerstbalk{display:block;background:var(--yellow);color:#0a0a0a;text-align:center;padding:11px 16px;font-size:15px;line-height:1.35;font-weight:600}
+.kerstbalk[hidden]{display:none}
+.kerstbalk b{font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.kerstbalk:hover{background:#0a0a0a;color:#fff}
+.kerstbalk:focus-visible{outline:3px solid #0a0a0a;outline-offset:-5px}
+</style>
+<a class="kerstbalk" id="kerstbalk" href="/kerst/" hidden>⚡ Fijne kerstdagen en een gelukkig 2027! <b>Bekijk onze kerstgroet →</b></a>
+<style>
+.kerstpop{width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 32px);margin:auto;padding:0;border:0;border-radius:20px;overflow:auto;background:#0a0a0a;color:#fff;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.kerstpop::backdrop{background:rgba(5,8,20,.7)}
+.kerstpop img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:42vh;object-fit:cover;object-position:50% 78%}
+.kerstpop div{padding:22px 24px 24px}
+.kerstpop h2{text-wrap:balance;margin:0 0 8px;font-size:26px;line-height:1.15;letter-spacing:-.02em;color:#fff}
+.kerstpop p{margin:0 0 18px;font-size:15px;line-height:1.5;color:#d6d6d0}
+.kerstpop .open{display:block;padding:14px 20px;border-radius:10px;background:var(--yellow);color:#0a0a0a;font-weight:800}
+.kerstpop .dicht{margin-top:8px;min-height:44px;padding:0 16px;border:0;background:none;color:#d6d6d0;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kerstpop a:focus-visible,.kerstpop button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<dialog class="kerstpop" id="kerstpop" aria-labelledby="kerstpop-titel">
+  <img data-src="/kerst/poster.jpg" width="1080" height="1350" alt="Besneeuwd bos met een verlichte kerstboom">
+  <div><h2 id="kerstpop-titel">Er is een kerstgroet voor je</h2><p>Fijne kerstdagen en een gelukkig 2027, namens Thunder Sales.</p>
+  <a class="open" href="/kerst/">Bekijk de kerstgroet →</a>
+  <button class="dicht" type="button">Verder naar de website</button></div>
+</dialog>
+<script>
+(function(){
+  if(Date.now()>=Date.parse('2027-01-02T00:00:00+01:00'))return;
+  document.getElementById('kerstbalk').hidden=false;
+  var d=document.getElementById('kerstpop'),k='kerstpop2026';
+  // Eén keer per bezoeker; niet als iemand direct naar een onderdeel van de pagina gaat
+  try{if(localStorage.getItem(k))return;}catch(e){return;}
+  if(!d.showModal||location.hash)return;
+  d.querySelector('.dicht').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
+  setTimeout(function(){
+    var i=d.querySelector('img');i.src=i.getAttribute('data-src');
+    d.showModal();
+    try{localStorage.setItem(k,'1');}catch(e){}
+  },1200);
+})();
+</script>
 <header>
   <div class="container nav">
     <a href="#top" aria-label="Thunder Sales home"><img class="logo" src="/assets/logo.webp" width="240" height="240" alt="Thunder Sales"></a>
