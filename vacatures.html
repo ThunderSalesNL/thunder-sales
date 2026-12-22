@@ -416,7 +416,7 @@ summary{font-weight:650;font-size:18px}
       <a href="/technologie.html">Technologie</a>
       <a href="/samenwerkingen.html">Samenwerkingen</a>
       <a href="vacatures.html">Werken bij</a>
-      <span class="lang-switch" aria-label="Taal"><button type="button" id="lang-nl" class="active" onclick="setLanguage(\'nl\')" lang="nl">NL</button><span class="sep">|</span><button type="button" id="lang-en" onclick="setLanguage(\'en\')" lang="en">EN</button></span>
+      <span class="lang-switch" aria-label="Taal"><button type="button" id="lang-nl" class="active" onclick="setLanguage('nl')" lang="nl">NL</button><span class="sep">|</span><button type="button" id="lang-en" onclick="setLanguage('en')" lang="en">EN</button></span>
       <a class="btn" href="/#contact">Kennismaken <span class="arrow">→</span></a>
     </nav>
     <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
@@ -427,7 +427,7 @@ summary{font-weight:650;font-size:18px}
     <a href="/technologie.html">Technologie</a>
     <a href="/samenwerkingen.html">Samenwerkingen</a>
     <a href="vacatures.html">Werken bij</a>
-    <div class="mm-lang"><button type="button" onclick="setLanguage(\'nl\')" lang="nl">NL</button><span>|</span><button type="button" onclick="setLanguage(\'en\')" lang="en">EN</button></div>
+    <div class="mm-lang"><button type="button" onclick="setLanguage('nl')" lang="nl">NL</button><span>|</span><button type="button" onclick="setLanguage('en')" lang="en">EN</button></div>
   </div>
 </header>
 <main id="top">
@@ -509,9 +509,12 @@ function googleTranslateElementInit(){
 function setLanguage(lang){
   document.getElementById('lang-nl').classList.toggle('active',lang==='nl');
   document.getElementById('lang-en').classList.toggle('active',lang==='en');
-  var value = lang==='en' ? '/nl/en' : '/nl/nl';
-  document.cookie = '_googtrans=' + value + '; path=/';
-  document.cookie = '_googtrans=' + value + '; path=/; domain=' + location.hostname;
+  // Taalkeuze staat in de cookie 'googtrans' (die leest Google Translate); eerst alle oude varianten wissen
+  var h = location.hostname, root = h.replace(/^www\./,'');
+  ['', '; domain='+h, '; domain=.'+root].forEach(function(d){
+    document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT' + d;
+  });
+  if(lang==='en') document.cookie = 'googtrans=/nl/en; path=/; SameSite=Lax';
   location.reload();
 }
 </script>
