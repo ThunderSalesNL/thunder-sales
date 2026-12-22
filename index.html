@@ -489,7 +489,7 @@ button.flowbox:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 <style>.cb-shot{margin:0;padding:0;overflow:hidden;border-radius:16px;background:#0d0d0d}.cb-shot img{display:block;width:100%;height:auto}.cb-f2{top:-16px}</style>
 </head>
 <body>
-<!-- Kerstbalk en kerstpopup: zichtbaar t/m 1 januari 2027, mag daarna weg -->
+<!-- Kerstbalk en kerstpopup: zichtbaar tot 1 januari 2027 00.00 uur, mag daarna weg -->
 <style>
 .kerstbalk{display:block;background:var(--yellow);color:#0a0a0a;text-align:center;padding:11px 16px;font-size:15px;line-height:1.35;font-weight:600}
 .kerstbalk[hidden]{display:none}
@@ -517,7 +517,7 @@ button.flowbox:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 </dialog>
 <script>
 (function(){
-  if(Date.now()>=Date.parse('2027-01-02T00:00:00+01:00'))return;
+  if(Date.now()>=Date.parse('2027-01-01T00:00:00+01:00'))return;
   document.getElementById('kerstbalk').hidden=false;
   var d=document.getElementById('kerstpop'),k='kerstpop2026';
   // Eén keer per bezoeker; niet als iemand direct naar een onderdeel van de pagina gaat
