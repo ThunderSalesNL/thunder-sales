@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<script>
+// Nieuwjaarspagina is zichtbaar tot en met 10 januari 2027; daarna door naar de homepage.
+if(Date.now()>=Date.parse('2027-01-11T00:00:00+01:00'))location.replace('/');
+</script>
+<title>Nieuwjaarswens Thunder Sales</title>
+<meta name="description" content="Er staat een nieuwjaarswens voor je klaar van Thunder Sales.">
+<meta property="og:title" content="Een nieuwjaarswens van Thunder Sales">
+<meta property="og:description" content="Een gezond, gelukkig en succesvol 2027. Zet je geluid aan!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thundersales.nl/nieuwjaar/">
+<meta property="og:image" content="https://thundersales.nl/nieuwjaar/popup.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:Inter;src:url(/assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--sky:#0a0a0a;--low:#1c1c1a;--ink:#fffae8;--soft:#dcdcd4;--gold:#fff000}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(var(--sky),var(--low)) var(--sky);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+main{flex:1;width:100%;max-width:1040px;margin:auto;padding:28px 20px 36px;display:grid;gap:28px;align-items:center;justify-items:center}
+.v{width:100%;max-width:min(420px,calc((100vh - 136px)*.5625));min-width:min(100%,270px)}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#0a0a0a;box-shadow:0 18px 50px #0007}
+#geluid{display:block;width:100%;min-height:48px;margin-top:16px;border:0;border-radius:24px;background:var(--gold);color:#111;font:500 17px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+#geluid:hover,#open:hover b{background:#fff766}
+video:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.t{max-width:420px;text-align:center}
+.t img{display:block;width:130px;height:auto;margin:0 auto 22px;border-radius:16px}
+h1{font:800 clamp(32px,5vw,46px)/1.1 Inter,system-ui,sans-serif;margin:0 0 16px;text-wrap:balance}
+p{margin:0;color:var(--soft)}
+.t a{color:var(--gold);font-weight:700;text-underline-offset:4px}
+.t .n{font:800 24px/1.2 Inter,system-ui,sans-serif;color:var(--gold)}
+.t p+p{margin-top:18px}
+#open{position:fixed;inset:0;z-index:5;width:100%;border:0;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:linear-gradient(#0a0a0ae0,#0a0a0ac4),url(poster.jpg) center/cover #0a0a0a;color:var(--ink);font:inherit;cursor:pointer}
+#open[hidden]{display:none}
+#open img{width:170px;height:auto;border-radius:20px}
+#open span{font:800 clamp(32px,7vw,48px)/1.12 Inter,system-ui,sans-serif;max-width:12em;text-wrap:balance}
+#open b{padding:16px 30px;border-radius:30px;background:var(--gold);color:#111;font-weight:500;font-size:18px}
+.streep{height:10px;background:var(--gold);flex:none}
+@media(min-width:680px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px}.t{text-align:left}.t img{margin-left:0}}
+</style></head><body>
+<button id="open" type="button" hidden><img src="logo.png" alt="Logo Thunder Sales" width="480" height="480"><span>Er is een nieuwjaarswens voor je</span><b>Open met geluid</b></button>
+<main>
+<div class="v"><video id="film" controls playsinline preload="auto" poster="poster.jpg" aria-label="Nieuwjaarsvideo van Thunder Sales, 50 seconden met muziek"><source src="nieuwjaarsvideo.mp4" type="video/mp4">Je browser kan deze video niet afspelen.</video>
+<button id="geluid" type="button">Geluid uit</button></div>
+<div class="t"><img src="logo.png" alt="Logo Thunder Sales" width="480" height="480">
+<h1>Een gezond, gelukkig en succesvol 2027</h1>
+<p>Bedankt voor jullie vertrouwen, inzet en de fijne samenwerking in 2026. Vol energie vooruit!</p>
+<p class="n">Thunder Sales</p>
+<p>Nieuw: CallBoost, onze eigen belsoftware met CRM. <a href="https://callboost.nl">Bekijk callboost.nl</a></p>
+<p><a href="/">Naar thundersales.nl</a></p></div>
+</main>
+<div class="streep"></div>
+<script>
+{
+const v=document.getElementById('film'),b=document.getElementById('geluid'),o=document.getElementById('open');
+const toon=()=>{b.textContent=v.ended?'Speel opnieuw af':v.muted||v.paused?'Speel af met geluid':'Geluid uit'};
+const start=()=>{v.muted=false;v.volume=1;v.currentTime=0;return v.play()};
+const scherm=()=>{o.hidden=false;o.focus({preventScroll:true});toon()};
+// Eerst direct met geluid proberen; houdt de browser dat tegen, dan het openingsscherm.
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)scherm();
+else start().catch(scherm);
+o.addEventListener('click',()=>{o.hidden=true;start().catch(()=>{})});
+b.addEventListener('click',()=>{
+  if(v.muted||v.paused)start().catch(()=>{});else v.muted=true;
+  toon();
+});
+for(const e of['volumechange','play','pause','ended'])v.addEventListener(e,toon);
+}
+</script>
+</body></html>
